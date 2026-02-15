@@ -1,0 +1,60 @@
+# TinyChat LLM Deployment Configuration
+# =======================================
+# Default configuration for deploying AWQ-quantized LLMs.
+
+# Model settings
+model:
+  # Model architecture type: llama, falcon, mpt, qwen
+  model_type: "llama"
+  # Path to the HuggingFace model (for config and tokenizer)
+  model_path: "meta-llama/Llama-2-7b-chat-hf"
+  # Path to the AWQ-quantized checkpoint (.pt or .safetensors)
+  quant_path: ""
+  # Data type for model computation
+  dtype: "float16"
+  # Quantization precision: W4A16 (4-bit weights) or W16A16 (full precision)
+  precision: "W4A16"
+
+# Quantization settings
+quantization:
+  # Bit width of quantized weights
+  w_bit: 4
+  # Group size for quantization
+  group_size: 128
+
+# Inference settings
+inference:
+  # Target device for inference
+  device: "cuda:0"
+  # Maximum sequence length (determines KV cache size)
+  max_seq_len: 2048
+  # Maximum batch size
+  max_batch_size: 1
+  # Enable memory-efficient loading (for edge devices)
+  mem_efficient_load: false
+  # Enable FlashAttention for faster context processing
+  flash_attn: false
+  # Enable chunk prefilling (reuse KV cache across turns)
+  chunk_prefilling: false
+
+# Generation parameters
+generation:
+  # Maximum new tokens to generate per response
+  max_new_tokens: 512
+  # Sampling temperature (0.0 = greedy, higher = more random)
+  temperature: 0.7
+  # Top-k sampling (0 = disabled)
+  top_k: 40
+  # Top-p (nucleus) sampling (1.0 = disabled)
+  top_p: 0.95
+  # Repetition penalty (1.0 = disabled)
+  repeat_penalty: 1.1
+  # Token streaming interval
+  stream_interval: 2
+
+# Chat settings
+chat:
+  # Whether to keep conversation history across turns
+  multi_round: true
+  # Use short prompt template (for models with small context windows)
+  short_prompt: false
